@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IronForge Gym</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- ========== LANDING ========== -->
+    <div class="page active" id="page-landing">
+      <nav>
+        <div class="logo">IRON<span>FORGE</span></div>
+        <div style="display:flex;gap:8px">
+          <button class="nav-btn" onclick="showPage('page-login')">Login</button>
+          <button class="nav-btn accent" onclick="showPage('page-register')">Join Now</button>
+        </div>
+      </nav>
+      <div class="landing">
+        <div class="landing-hero">
+          <h1>FORGE YOUR<br><em>LIMITS</em></h1>
+          <p>Premium gym management — track your progress, manage memberships, and fuel your performance.</p>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="showPage('page-register')">Get Started</button>
+            <button class="btn btn-outline" onclick="showPage('page-login')">Sign In</button>
+          </div>
+        </div>
+        <div class="plans-preview">
+          <div class="plan-card gold">
+            <div class="badge">GOLD</div>
+            <div class="price">৳3,500</div>
+            <div class="price-sub">/ month · Premium access</div>
+            <ul class="plan-features">
+              <li>24/7 Gym Access</li>
+              <li>Personal Trainer</li>
+              <li>Sauna &amp; Spa</li>
+              <li>Nutrition Plan</li>
+              <li>All Classes</li>
+            </ul>
+          </div>
+          <div class="plan-card silver">
+            <div class="badge">SILVER</div>
+            <div class="price">৳2,200</div>
+            <div class="price-sub">/ month · Standard access</div>
+            <ul class="plan-features">
+              <li>6AM–10PM Access</li>
+              <li>Group Classes</li>
+              <li>Locker Room</li>
+              <li>Fitness Assessment</li>
+            </ul>
+          </div>
+          <div class="plan-card bronze">
+            <div class="badge">BRONZE</div>
+            <div class="price">৳1,200</div>
+            <div class="price-sub">/ month · Basic access</div>
+            <ul class="plan-features">
+              <li>6AM–8PM Access</li>
+              <li>Basic Equipment</li>
+              <li>Locker Room</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <footer class="site-footer">
+        <p>© 2025 IronForge Gym · Admin login: <a onclick="showPage('page-admin-login')">here</a></p>
+      </footer>
+    </div>
+
+    <!-- ========== REGISTER ========== -->
+    <div class="page" id="page-register">
+      <nav>
+        <div class="logo">IRON<span>FORGE</span></div>
+        <button class="nav-btn" onclick="showPage('page-landing')">← Back</button>
+      </nav>
+      <div class="form-wrap">
+        <h2>Join Now</h2>
+        <p class="form-sub">Create your member account</p>
+        <div class="field">
+          <label>Full Name</label>
+          <input id="reg-name" type="text" placeholder="Your full name">
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input id="reg-email" type="email" placeholder="you@email.com">
+        </div>
+        <div class="field">
+          <label>Phone</label>
+          <input id="reg-phone" type="tel" placeholder="01XXXXXXXXX">
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input id="reg-pass" type="password" placeholder="Min 6 characters">
+        </div>
+        <div class="field">
+          <label>Confirm Password</label>
+          <input id="reg-pass2" type="password" placeholder="Repeat password">
+        </div>
+        <div class="field">
+          <label>Membership Plan</label>
+          <select id="reg-plan">
+            <option value="GOLD">GOLD — ৳3,500/month</option>
+            <option value="SILVER" selected>SILVER — ৳2,200/month</option>
+            <option value="BRONZE">BRONZE — ৳1,200/month</option>
+          </select>
+        </div>
+        <div id="reg-msg" class="form-msg"></div>
+        <button class="form-btn" onclick="doRegister()">Create Account</button>
+        <p class="form-link">Already a member? <a onclick="showPage('page-login')">Sign in</a></p>
+      </div>
+    </div>
+
+    <!-- ========== LOGIN ========== -->
+    <div class="page" id="page-login">
+      <nav>
+        <div class="logo">IRON<span>FORGE</span></div>
+        <button class="nav-btn" onclick="showPage('page-landing')">← Back</button>
+      </nav>
+      <div class="form-wrap">
+        <h2>Welcome Back</h2>
+        <p class="form-sub">Sign in to your account</p>
+        <div class="field">
+          <label>Email</label>
+          <input id="login-email" type="email" placeholder="you@email.com">
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input id="login-pass" type="password" placeholder="Your password">
+        </div>
+        <div id="login-msg" class="form-msg"></div>
+        <button class="form-btn" onclick="doLogin()">Sign In</button>
+        <p class="form-link">Admin access? <a onclick="showPage('page-admin-login')">Admin login →</a></p>
+        <p class="form-link" style="margin-top:6px">New member? <a onclick="showPage('page-register')">Register here</a></p>
+      </div>
+    </div>
+
+    <!-- ========== ADMIN LOGIN ========== -->
+    <div class="page" id="page-admin-login">
+      <nav>
+        <div class="logo">IRON<span>FORGE</span></div>
+        <button class="nav-btn" onclick="showPage('page-login')">← Back</button>
+      </nav>
+      <div class="form-wrap">
+        <h2>Admin Access</h2>
+        <p class="form-sub">Restricted — authorized personnel only</p>
+        <div class="field">
+          <label>Admin Username</label>
+          <input id="adm-user" type="text" placeholder="Username">
+        </div>
+        <div class="field">
+          <label>Admin Password</label>
+          <input id="adm-pass" type="password" placeholder="Password">
+        </div>
+        <div id="adm-msg" class="form-msg"></div>
+        <button class="form-btn" onclick="doAdminLogin()">Access Dashboard</button>
+        <div class="admin-hint">
+          <p>Default credentials:</p>
+          <p>Username: <code>ironforge_admin</code></p>
+          <p>Password: <code>Admin@2024</code></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== MEMBER DASHBOARD ========== -->
+    <div class="page" id="page-member">
+      <nav>
+        <div class="logo">IRON<span>FORGE</span></div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <span id="nav-member-name" class="nav-username"></span>
+          <button class="nav-btn" onclick="doLogout()">Logout</button>
+        </div>
+      </nav>
+      <div class="dash-container">
+        <div class="dash-header">
+          <h2 id="dash-greeting">MY DASHBOARD</h2>
+          <div id="dash-status-badge"></div>
+        </div>
+        <div class="tabs" id="member-tabs">
+          <button class="tab active" onclick="switchTab(this,'member-tabs','tc-overview')">Overview</button>
+          <button class="tab" onclick="switchTab(this,'member-tabs','tc-shop')">
+            Supplements Shop <span id="cart-count" class="cart-badge" style="display:none">0</span>
+          </button>
+        </div>
+
+        <!-- Overview Tab -->
+        <div id="tc-overview" class="tab-content active">
+          <div class="stat-grid" id="member-stat-grid"></div>
+          <div class="section-title">MEMBERSHIP BENEFITS</div>
+          <div id="member-benefits" class="benefits-grid"></div>
+          <div class="info-box">
+            <div class="section-title" style="margin-bottom:10px">PAYMENT POLICY</div>
+            <p>Your payment is considered <strong class="ok">on time</strong> if made between the <strong>1st–5th</strong> of each month. Payments after the 5th are marked as <strong class="late">late</strong>. Contact the admin if you have any payment questions.</p>
+          </div>
+        </div>
+
+        <!-- Shop Tab -->
+        <div id="tc-shop" class="tab-content">
+          <div class="section-title">SUPPLEMENTS STORE</div>
+          <div class="shop-grid" id="shop-grid"></div>
+          <div id="cart-panel" class="cart-panel" style="display:none">
+            <div class="cart-header">
+              <div class="section-title" style="margin-bottom:0">YOUR CART</div>
+              <button class="btn btn-primary" onclick="checkout()" style="padding:8px 22px;font-size:14px">Checkout</button>
+            </div>
+            <div id="cart-items"></div>
+            <div class="cart-total">Total: ৳<span id="cart-total-val">0</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== ADMIN DASHBOARD ========== -->
+    <div class="page" id="page-admin">
+      <nav>
+        <div class="logo">IRON<span>FORGE</span> <span class="admin-label">ADMIN</span></div>
+        <button class="nav-btn" onclick="doLogout()">Logout</button>
+      </nav>
+      <div class="dash-container">
+        <div class="dash-header">
+          <h2>ADMIN PANEL</h2>
+        </div>
+        <div class="stat-grid" id="admin-stat-grid"></div>
+        <div class="tabs" id="admin-tabs">
+          <button class="tab active" onclick="switchTab(this,'admin-tabs','tc-members')">Members</button>
+          <button class="tab" onclick="switchTab(this,'admin-tabs','tc-payments')">Payments</button>
+          <button class="tab" onclick="switchTab(this,'admin-tabs','tc-add')">Add Member</button>
+        </div>
+
+        <!-- Members Tab -->
+        <div id="tc-members" class="tab-content active">
+          <div class="table-header">
+            <div class="section-title" style="margin-bottom:0">ALL MEMBERS</div>
+            <input id="member-search" class="search-input" placeholder="Search by name or email...">
+          </div>
+          <div class="table-wrap">
+            <table id="members-table">
+              <thead>
+                <tr>
+                  <th>Name</th><th>Email</th><th>Phone</th><th>Plan</th>
+                  <th>Status</th><th>Joined</th><th>Last Payment</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="members-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Payments Tab -->
+        <div id="tc-payments" class="tab-content">
+          <div class="section-title">PAYMENT OVERVIEW</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Member</th><th>Plan</th><th>Monthly Fee</th>
+                  <th>Last Payment</th><th>Status</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="payments-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Add Member Tab -->
+        <div id="tc-add" class="tab-content">
+          <div class="form-wrap" style="margin:0;padding:0;max-width:500px">
+            <div class="section-title">ADD NEW MEMBER</div>
+            <div class="field"><label>Full Name</label><input id="add-name" type="text" placeholder="Full name"></div>
+            <div class="field"><label>Email</label><input id="add-email" type="email" placeholder="email@example.com"></div>
+            <div class="field"><label>Phone</label><input id="add-phone" type="tel" placeholder="01XXXXXXXXX"></div>
+            <div class="field"><label>Password</label><input id="add-pass" type="text" placeholder="Temporary password"></div>
+            <div class="field">
+              <label>Membership Plan</label>
+              <select id="add-plan">
+                <option value="GOLD">GOLD — ৳3,500/month</option>
+                <option value="SILVER" selected>SILVER — ৳2,200/month</option>
+                <option value="BRONZE">BRONZE — ৳1,200/month</option>
+              </select>
+            </div>
+            <div id="add-msg" class="form-msg"></div>
+            <button class="form-btn" onclick="adminAddMember()" style="max-width:220px">Add Member</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== MODAL ========== -->
+    <div id="modal-overlay" class="modal-overlay" style="display:none" onclick="handleModalClick(event)">
+      <div class="modal" id="modal-box"></div>
+    </div>
+
+  </div><!-- end .app -->
+
+  <script src="js/db.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/member.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

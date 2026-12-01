@@ -1,0 +1,261 @@
+/* ===== LANDING PAGE ===== */
+.landing {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 32px 48px;
+}
+
+.landing-hero {
+  text-align: center;
+  max-width: 520px;
+  margin-bottom: 64px;
+}
+
+.landing-hero h1 {
+  font-family: var(--font-display);
+  font-size: 80px;
+  letter-spacing: 4px;
+  line-height: 0.95;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+.landing-hero h1 em {
+  color: var(--accent);
+  font-style: normal;
+}
+
+.landing-hero p {
+  color: var(--muted);
+  font-size: 16px;
+  margin-bottom: 36px;
+  line-height: 1.6;
+}
+
+.btn-row {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Plans preview */
+.plans-preview {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 780px;
+}
+
+.plan-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 26px 28px;
+  min-width: 200px;
+  flex: 1;
+  max-width: 260px;
+  transition: border-color .2s, transform .2s;
+}
+.plan-card:hover { border-color: var(--muted); transform: translateY(-3px); }
+
+.plan-card .badge {
+  font-family: var(--font-display);
+  font-size: 24px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+.plan-card.gold   .badge { color: var(--gold); }
+.plan-card.silver .badge { color: var(--silver); }
+.plan-card.bronze .badge { color: var(--bronze); }
+
+.plan-card .price {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.plan-card .price-sub {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.plan-features {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.plan-features li {
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.plan-features li::before {
+  content: '✓';
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ===== DASHBOARD SHARED ===== */
+.dash-container {
+  flex: 1;
+  padding: 32px;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.dash-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.dash-header h2 {
+  font-family: var(--font-display);
+  font-size: 34px;
+  letter-spacing: 2px;
+}
+
+/* ===== MEMBER DASHBOARD ===== */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.benefit-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: border-color .2s;
+}
+.benefit-item:hover { border-color: var(--accent); }
+.benefit-item .check { color: var(--accent); font-weight: 700; }
+
+/* ===== SUPPLEMENTS SHOP ===== */
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.supp-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color .2s, transform .2s;
+}
+.supp-card:hover { border-color: var(--muted); transform: translateY(-2px); }
+
+.supp-icon { font-size: 36px; }
+.supp-name { font-weight: 600; font-size: 15px; }
+.supp-desc { font-size: 12px; color: var(--muted); flex: 1; line-height: 1.5; }
+.supp-price { font-size: 20px; font-weight: 700; color: var(--accent); }
+
+.supp-buy-btn {
+  background: var(--accent);
+  color: #000;
+  border: none;
+  border-radius: 7px;
+  padding: 9px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 4px;
+  transition: opacity .2s;
+}
+.supp-buy-btn:hover { opacity: 0.8; }
+
+/* Cart */
+.cart-badge {
+  background: var(--accent);
+  color: #000;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  margin-left: 4px;
+}
+
+.cart-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  margin-top: 8px;
+}
+
+.cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 8px;
+}
+.cart-item:last-child { border: none; }
+
+.cart-item-info { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.cart-item-right { display: flex; align-items: center; gap: 12px; }
+.cart-item-price { font-weight: 600; font-size: 14px; }
+
+.cart-remove-btn {
+  background: transparent;
+  border: none;
+  color: var(--warn);
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+  padding: 0 2px;
+}
+.cart-remove-btn:hover { opacity: 0.7; }
+
+.cart-total {
+  margin-top: 14px;
+  text-align: right;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* ===== ADMIN DASHBOARD ===== */
+/* Nothing extra needed — uses shared components */
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+  nav { padding: 12px 16px; }
+  .logo { font-size: 22px; }
+  .landing-hero h1 { font-size: 52px; }
+  .dash-container { padding: 20px 16px; }
+  .form-wrap { padding: 32px 16px; }
+  .plans-preview { flex-direction: column; align-items: center; }
+  .plan-card { max-width: 100%; }
+  .modal { padding: 22px 16px; min-width: unset; }
+}

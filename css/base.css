@@ -1,0 +1,59 @@
+/* ===== BASE & CSS VARIABLES ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --gold:    #C9A84C;
+  --silver:  #9BA3AF;
+  --bronze:  #CD7F32;
+  --dark:    #0D0D0D;
+  --panel:   #161616;
+  --card:    #1E1E1E;
+  --card2:   #242424;
+  --border:  #2A2A2A;
+  --text:    #F0F0F0;
+  --muted:   #888888;
+  --accent:  #E8FF00;
+  --ok:      #4ade80;
+  --warn:    #f87171;
+  --ok-bg:   #0a2a14;
+  --ok-bd:   #1a5c2e;
+  --warn-bg: #2a1010;
+  --warn-bd: #5c1a1a;
+  --radius:  10px;
+  --radius-lg: 14px;
+  --font:    'DM Sans', sans-serif;
+  --font-display: 'Bebas Neue', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  background: var(--dark);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+a { cursor: pointer; color: var(--accent); text-decoration: none; }
+a:hover { opacity: 0.8; }
+
+ul { list-style: none; }
+
+input, select, button, textarea {
+  font-family: var(--font);
+  font-size: 15px;
+}
+
+/* Page visibility */
+.page { display: none; min-height: 100vh; flex-direction: column; }
+.page.active { display: flex; flex-direction: column; }
+
+/* Tab content */
+.tab-content { display: none; }
+.tab-content.active { display: block; }
